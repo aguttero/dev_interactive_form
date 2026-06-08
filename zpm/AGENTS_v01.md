@@ -30,8 +30,7 @@ Design every interaction decision with this profile as the constraint, not the e
 The prototype covers exactly two things:
 
 1. **Form completion experience** — a guided, mobile-first wizard that collects all
-   data required to fill the Federada Corporativos intake form (pages 1–5 of the
-   attached PDF).
+   data required to fill the Federada Corporativos intake form (pages 1–5 of the PDF in: `form_template/Solicitud Ingreso-CORPORATIVA-MAYO-2026-02.pdf`)
 2. **PDF generation** — on completion, the collected data is merged into a
    pre-positioned overlay on the original Federada PDF and saved as a downloadable file.
 
@@ -45,9 +44,7 @@ The following are explicitly OUT of scope for this prototype:
 - Any back-end job scheduling
 
 ### 2.4 Input
-A single CSV file located at `data/users.csv`. Each row represents one Titular and
-includes both the contact data used to route the user (name, whatsapp) and the
-Titular's known personal data that will be pre-populated in the form.
+A single CSV file located at `data/users.csv`. Each row represents one Titular and includes both the contact data used to route the user (name, whatsapp) and the Titular's known personal data that will be pre-populated in the form.
 
 #### CSV columns
 
@@ -275,6 +272,12 @@ Use the Federada brand palette exclusively. Do not introduce colors outside this
 
 ## 5. Strategy
 
+### 5.0 General
+1. Write a plan with success criteria for each phase to be checked off. Include project scaffolding, including .gitignore, and rigorous unit testing.
+2. Execute the plan ensuring all critiera are met
+3. Carry out extensive integration testing with Playwright or similar, fixing defects
+4. Only complete when the MVP is finished and tested, with the uvicorn server running and ready for the user
+
 ### 5.1 Wizard Flow Design
 The form is broken into 8 linear steps plus a review screen. The user cannot skip steps.
 Each step fits on a single mobile screen with minimal scrolling.
@@ -291,17 +294,13 @@ Each step fits on a single mobile screen with minimal scrolling.
 Navigation rules:
 - "Siguiente" (Next) validates the current step before proceeding.
 - "Atrás" (Back) goes to the previous step without re-validating.
-- A progress bar at the top shows current step / total steps (denominator
-  adjusts automatically depending on whether Cónyuge step is included).
+- A progress bar at the top shows current step / total steps (denominator adjusts automatically depending on whether Cónyuge step is included).
 - Step name is displayed below the progress bar in plain Spanish.
-- The Cónyuge gate step (step 2) does not count as a data step —
-  it is a routing decision only and is not shown on the review screen as its own section.
+- The Cónyuge gate step (step 2) does not count as a data step — it is a routing decision only and is not shown on the review screen as its own section.
 
 ### 5.2 Titular Pre-Fill Strategy
 
-When the user starts a session, all Titular fields present in the CSV are loaded
-into the session under the `titular` key and rendered as the default values on the
-Titular step form.
+When the user starts a session, all Titular fields present in the CSV are loaded into the session under the `titular` key and rendered as the default values on the Titular step form.
 
 **Visual treatment of pre-filled fields:**
 - Pre-filled inputs use a light tinted background (`#FFF8E1`, a warm off-white)
@@ -414,6 +413,10 @@ correct before the prototype is shown to stakeholders.
 
 ### 6.1 General
 
+- Use latest versions of libraries and idiomatic approaches as of today
+- Keep it simple - NEVER over-engineer, ALWAYS simplify, NO unnecessary defensive programming. No extra features - focus on simplicity.
+- Be concise. Keep README minimal. IMPORTANT: no emojis ever
+- Write code so a junior developer can understand it and easily debug it. Self explanatory code preferred
 - Python 3.12. Use type hints on all function signatures.
 - All user-facing strings must be in Spanish.
 - No hardcoded secrets. Use environment variables loaded via `os.environ.get()`.
@@ -494,5 +497,5 @@ these, stop and check back against requirements:
 ---
 
 *Last updated: June 2026 — Design Approval Prototype phase (rev 2: pre-fill + cónyuge gate)*
-*Owner: product team*
+*Owner: aguttero design team*
 *Status: approved for development*

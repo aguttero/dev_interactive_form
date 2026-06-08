@@ -1,0 +1,19 @@
+output/
+__pycache__/
+*.pyc
+.env
+.venv/
+.DS_Store
+
+# Data and logs
+logs/
+data/
+*.db
+*.log
+
+# Credentials
+client_secrets/
+
+# images & PDFs
+static/logo/
+*.pdf
