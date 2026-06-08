@@ -1,7 +1,6 @@
 # AGENTS.md — Federada Form Experience · Design Approval Prototype
 
-> This file is the single source of truth for any AI coding agent or developer
-> working on this prototype. Read it fully before writing any code.
+> This file is the single source of truth for any AI coding agent or developer working on this prototype. Read it fully before writing any code.
 
 ---
 
@@ -15,10 +14,7 @@ Internal codename: `federada-form-proto`
 ## 2. Business Requirements
 
 ### 2.1 Purpose
-This prototype exists to obtain stakeholder approval of the end-user form completion
-experience before investing in the full production architecture. It must demonstrate
-the actual mobile UX that real users will interact with — not a wireframe or desktop
-simulation.
+This prototype exists to obtain stakeholder approval of the end-user form completion experience before investing in the full production architecture. It must demonstrate the actual mobile UX that real users will interact with — not a wireframe or desktop simulation.
 
 ### 2.2 Target User Profile
 The form experience is designed for users who may have:
