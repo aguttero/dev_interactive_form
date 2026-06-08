@@ -40,7 +40,7 @@
 - [x] `delete_session(session_id: str)` 
 - [x] Session expiry: 2-hour TTL, checked on every access. Expired sessions auto-deleted.
 - [x] `cleanup_expired()` -- batch cleanup helper
-- [ ] Unit tests in `tests/test_session_store.py`:
+- [x] Unit tests in `tests/test_session_store.py`:
   - create_session returns valid hex ID, stores data with `_created_at`
   - get_session returns stored data
   - get_session returns None for nonexistent/malformed ID
