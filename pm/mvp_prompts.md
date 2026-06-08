@@ -170,3 +170,37 @@ Want me to build the Streamlit prototype now? It would:
 3. Walk through the form sections (Titular → Cónyuge → Hijos → Declaración Jurada)
 4. Generate a filled version of the Federada PDF
 5. Download button for the completed PDF
+
+# PROMPT UX design approval prototype
+## see file AGENTS_v00.md
+## Claude notes:
+The file covers all six sections. A few things worth noting:
+
+**On color scheme** — I extracted the Federada palette from the PDF (their red is `#E63027`, confirmed from the logo and header treatment). The rules section specifies exactly where each color goes so any agent or developer produces a consistent UI without guessing.
+
+**On the "What NOT to Build" section** — this is intentionally explicit. The biggest risk with agents is scope creep into Adobe Sign, databases, or auth. Listing the forbidden items prevents that.
+
+**On PDF coordinates** — the coding standards call out that the `FIELD_MAP` dict must be built from actual measurements against the template PDF before the prototype is shown. That's the step most likely to be skipped and the one that will make or break the demo.
+
+When you hand this to Claude Code or another agent, the recommended starting sequence is: `models.py` → `session_store.py` → `base.html` + one step template → `main.py` routes → remaining templates → `pdf_filler.py` last. The PDF coordinate work is best done interactively with you reviewing each field visually.
+
+## iteration question - prefilled data - optional spouse
+there is an update in the process.  The data corresponding to the main insurance user (Titular) will be added to the input CSV file. This data should be prepopulated in the form-filling experience so that the user can validate that the data is correct and moodify if any pre-filled data is outdated. Another remark: for the spouse section (conyuge/concubino) consider the option that the 'Titular' may be single or may not want to include the conyuge in the insurance coverage so this should be considered in the experience. Change the agents.md doc accordingly.
+
+## Claude answer:
+### updated file: see agents_v01.md
+Now I'll make all the targeted changes:Good — section 2.6 is already updated. Now update section 2.7 success criteria, the wizard flow in 5.1, add the pre-fill strategy as a new 5.2, renumber, and replace the old cónyuge section with full optionality logic.Here's a summary of every change made and why:
+
+**Section 2.4 — Input CSV** was fully rewritten. The CSV schema now includes all 21 Titular fields alongside name and whatsapp. A realistic sample dataset is included for the 5 test users with varied marital statuses (some married, some single) to exercise all branches of the cónyuge gate during testing. Rules cover empty fields, date format, and the `Sí/No` encoding for `es_productor_agropecuario`.
+
+**Section 2.6 — Form sections table** now marks Titular as *(pre-filled from CSV)* and Cónyuge as *(conditional — see §5.3)* so an agent reading the table immediately knows both are special cases.
+
+**Section 2.7 — Success criteria** gained two new items: one for verifying pre-fill works correctly, and one for the cónyuge skip flow.
+
+**Section 5.1 — Wizard flow** now shows a branching diagram. The denominator of the progress bar adjusts dynamically, which is a small but important detail for the UX.
+
+**Section 5.2 (new) — Titular Pre-Fill Strategy** specifies the visual treatment (warm tint on pre-filled fields), the `titular_original` immutable snapshot pattern, and the "Modificado" badge on the review screen — so stakeholders can see at a glance what data users corrected.
+
+**Section 5.3 (new) — Cónyuge Gate** defines the full decision logic: the gate screen question, the pre-selection rules based on `estado_civil`, what happens downstream (DDJJ, Datos Físicos, PDF) when cónyuge is excluded, and the `session["incluir_conyuge"]` boolean that drives all of it.
+
+**Sections 5.4–5.8** are the renumbered originals, unchanged in content.
