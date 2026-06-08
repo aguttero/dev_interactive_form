@@ -26,12 +26,11 @@
 ## Phase 1: Core Infrastructure
 
 ### 1.0 Test scaffolding
-- [ ] Create `tests/` directory with `tests/__init__.py`
-- [ ] Create `tests/conftest.py` with shared pytest fixtures:
+- [x] Create `tests/` directory with `tests/__init__.py`
+- [x] Create `tests/conftest.py` with shared pytest fixtures:
   - `sample_csv_rows` -- 5 user dicts matching users.csv
   - `sample_session` -- full session dict with Titular, Conyuge, Hijos, DDJJ, etc.
-  - `app_client` -- FastAPI TestClient fixture
-- [ ] Create `pytest.ini` with test path config, `asyncio_mode = auto`
+- [x] Create `pytest.ini` with test path config, `asyncio_mode = auto`
 
 ### 1.1 Session store (`session_store.py`)
 - [x] Thread-safe `dict` with `threading.Lock`
