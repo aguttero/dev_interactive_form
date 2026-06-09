@@ -133,7 +133,7 @@ class TestHomeEndpoint:
 
     def test_contains_title(self, client):
         response = client.get("/")
-        assert "Bienvenido" in response.text
+        assert "Seleccionar Usuario" in response.text
 
 
 class TestExceptionHandler:

@@ -1,3 +1,4 @@
+import copy
 import csv
 import logging
 import os
@@ -5,11 +6,14 @@ import secrets
 from datetime import date
 from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from itsdangerous import BadData, SignatureExpired, URLSafeTimedSerializer
+
+from models import TitularForm, TitularOriginalForm
+from session_store import create_session
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -52,6 +56,13 @@ STEP_TITLES = {
     "observaciones": "Observaciones",
     "grupo": "Datos del Grupo",
 }
+
+TITULAR_FIELDS = [
+    "apellido_nombres", "sexo", "fecha_nac", "nacionalidad", "estado_civil",
+    "tipo_doc", "nro_doc", "cuil_cuit", "domicilio", "localidad", "provincia",
+    "codigo_postal", "celular", "email", "puesto_cargo", "actividad_economica",
+    "es_productor_agropecuario", "nombre_banco", "cbu",
+]
 
 
 def generate_csrf_token() -> str:
@@ -181,8 +192,56 @@ async def health():
 
 @app.get("/")
 async def home(request: Request):
-    ctx = make_template_context(request, title="Prototipo Experiencia")
-    return templates.TemplateResponse(request, "base.html", ctx)
+    ctx = make_template_context(request, title="Seleccionar Usuario")
+    ctx["usuarios"] = DATOS_USUARIOS
+    return templates.TemplateResponse(request, "select_user.html", ctx)
+
+
+@app.post("/start")
+async def start_session(request: Request):
+    form = await request.form()
+    csrf_token = form.get("csrf_token", "")
+    if not verify_csrf_token(str(csrf_token)):
+        ctx = make_template_context(
+            request, title="Error",
+            flash_message="Token de seguridad invalido. Volve a intentar.",
+            flash_type="error",
+        )
+        return templates.TemplateResponse(request, "error.html", ctx, status_code=403)
+
+    user_index = int(form.get("user_index", -1))
+    if user_index < 0 or user_index >= len(DATOS_USUARIOS):
+        raise HTTPException(status_code=400, detail="Usuario no valido.")
+
+    csv_row = DATOS_USUARIOS[user_index]
+    titular_data = {k: csv_row[k] for k in TITULAR_FIELDS if k in csv_row}
+    titular = TitularForm(**titular_data)
+
+    # Need to keep a deep copy of original data. Currently, the deep copy
+    # approach is to store the whole object model instance which is json-serializable.
+    titular_original_data = copy.deepcopy(titular_data)
+
+    session_data: dict[str, Any] = {
+        "titular": titular.model_dump(),
+        "titular_original": titular_original_data,
+        "incluir_conyuge": None,
+        "conyuge": None,
+        "hijos": [],
+        "current_step": "titular",
+        "total_steps": 7,
+    }
+    session_id = create_session(session_data)
+    signed = sign_session_id(session_id)
+
+    response = RedirectResponse(url="/step/titular", status_code=303)
+    response.set_cookie(
+        key=COOKIE_SESSION,
+        value=signed,
+        max_age=SESSION_MAX_AGE,
+        httponly=True,
+        samesite="lax",
+    )
+    return response
 
 
 @app.get("/{path:path}")
