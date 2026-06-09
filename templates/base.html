@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+        <title>Federada — {{ title }}</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            fed: {
+                                red: "#E63027",
+                                darkred: "#B0211A",
+                                offwhite: "#F5F5F5",
+                                dark: "#1A1A1A",
+                                gray: "#6B6B6B",
+                                lightgray: "#D9D9D9",
+                                prefill: "#FFF8E1",
+                            },
+                            success: "#2E7D32",
+                            error: "#C62828",
+                            warning: "#F57C00",
+                            info: "#1565C0",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        </style>
+    </head>
+    <body class="bg-white text-fed-dark min-h-screen flex flex-col">
+        <header class="px-4 pt-4 pb-2">
+            <div class="flex items-center gap-3 mb-3">
+                <img
+                    src="/static/logo/Logo-Federada-Cobertura-Medica.svg"
+                    alt="Federada"
+                    class="h-8 w-auto"
+                    onerror="this.style.display = 'none'"
+                />
+            </div>
+
+            {% if total_steps is defined and current_step_index is defined %}
+            <div class="w-full flex gap-1 mb-1">
+                {% for i in range(total_steps) %}
+                <div
+                    class="h-1 flex-1 rounded-full {% if i < current_step_index %}bg-fed-red{% else %}bg-fed-lightgray{% endif %}"
+                ></div>
+                {% endfor %}
+            </div>
+            <p class="text-xs text-fed-gray">
+                Paso {{ current_step_index }} de {{ total_steps }}
+            </p>
+            {% endif %}
+
+            <h1 class="text-lg font-semibold text-fed-dark mt-1">
+                {{ title }}
+            </h1>
+        </header>
+
+        {% if flash_message %}
+        <div
+            class="mx-4 mb-2 px-4 py-3 rounded-lg text-sm font-medium {% if flash_type == 'error' %}bg-red-50 text-error border border-error {% elif flash_type == 'success' %}bg-green-50 text-success border border-success {% else %}bg-blue-50 text-info border border-info{% endif %}"
+        >
+            {{ flash_message }}
+        </div>
+        {% endif %}
+
+        <main class="flex-1 px-4 pb-6">{% block content %}{% endblock %}</main>
+    </body>
+</html>

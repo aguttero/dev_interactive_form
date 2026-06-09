@@ -54,33 +54,35 @@
 ### 1.2 Pydantic models (`models.py`)
 All models with `Form` suffix, per AGENTS.md Section 6.2:
 
-- [ ] `TitularForm` -- all 20 fields from CSV, dates as `date`, optionals with `Optional[str] = None`
-- [ ] `TitularOriginalForm` -- same fields, for immutable CSV snapshot
-- [ ] `ConyugeGateForm` -- single `incluir_conyuge: bool`
-- [ ] `ConyugeForm` -- same fields as TitularForm
-- [ ] `HijoForm` -- 13 fields (Apellido, sexo, edad, fecha nac, nacionalidad, estado civil, tipo doc, nro doc, CUIL/CUIT, celular, email, domicilio, localidad, C. postal)
-- [ ] `HijosForm` -- `hijos: list[HijoForm]`, max 6
-- [ ] `DeclaracionJuradaForm` -- nested per-member yes/no + detalle fields for all 30+ sub-items
-- [ ] `DatosFisicosForm` -- peso, altura, ciclo menstrual, FUM, irregularidad, motivo ausencia FUM (per member)
-- [ ] `ObservacionesForm` -- single `observaciones: str` (optional)
-- [ ] `GrupoForm` -- plan, nro grupo aspirante, nro grupo asociado, prepaga/obra social, agencia, nombre asesor, nro asesor, fecha confeccion, vigencia solicitada
-- [ ] Unit tests in `tests/test_models.py`:
+- [x] `TitularForm` -- all 20 fields from CSV, dates as `date`, optionals with `Optional[str] = None`
+- [x] `TitularOriginalForm` -- same fields, for immutable CSV snapshot
+- [x] `ConyugeGateForm` -- single `incluir_conyuge: bool`
+- [x] `ConyugeForm` -- same fields as TitularForm
+- [x] `HijoForm` -- 13 fields (Apellido, sexo, edad, fecha nac, nacionalidad, estado civil, tipo doc, nro doc, CUIL/CUIT, celular, email, domicilio, localidad, C. postal)
+- [x] `HijosForm` -- `hijos: list[HijoForm]`, max 6
+- [x] `DeclaracionJuradaForm` -- nested per-member yes/no + detalle fields for all 30+ sub-items
+- [x] `DatosFisicosForm` -- peso, altura, ciclo menstrual, FUM, irregularidad, motivo ausencia FUM (per member)
+- [x] `ObservacionesForm` -- single `observaciones: str` (optional)
+- [x] `GrupoForm` -- plan, nro grupo aspirante, nro grupo asociado, prepaga/obra social, agencia, nombre asesor, nro asesor, fecha confeccion, vigencia solicitada
+- [x] Unit tests in `tests/test_models.py`:
   - Each Form: valid data passes validation
   - Each Form: missing required fields raises ValidationError
   - Each Form: wrong types raises ValidationError
   - TitularForm/TitularOriginalForm: date parsing from YYYY-MM-DD string
   - TitularForm/TitularOriginalForm: optional fields accept None
-  - ConyugeGateForm: bool field accepts True/False, rejects strings
+  - ConyugeGateForm: bool accepts True/False (coerces str/int in lax mode)
   - HijosForm: accepts up to 6 hijos, rejects 7+
 
 ### 1.3 Base template (`templates/base.html`)
-- [ ] HTML5 boilerplate, Tailwind CDN, mobile viewport meta
-- [ ] Header with logo (`static/logo/Logo-Federada-Cobertura-Medica.svg`)
-- [ ] Progress bar component (filled/unfilled segments, dynamic denominator)
-- [ ] Title block (current step name)
-- [ ] Content block
-- [ ] Flash message display (for errors/info)
-- [ ] No inline JS -- all scripts in child templates
+- [x] HTML5 boilerplate, Tailwind CDN, mobile viewport meta
+- [x] Header with logo (`static/logo/Logo-Federada-Cobertura-Medica.svg`)
+- [x] Progress bar component (filled/unfilled segments, dynamic denominator)
+- [x] Step counter text ("Paso X de Y")
+- [x] Title block (current step name)
+- [x] Content block for child templates
+- [x] Flash message display (error/success/info styles)
+- [x] Federada brand colors via Tailwind config (red, dark, gray, offwhite, lightgray, prefill)
+- [x] No inline JS -- scripts deferred to child templates
 
 ### 1.4 FastAPI app skeleton (`main.py`)
 - [ ] FastAPI app with Jinja2 templates configured
