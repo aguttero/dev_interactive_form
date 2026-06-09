@@ -85,25 +85,26 @@ All models with `Form` suffix, per AGENTS.md Section 6.2:
 - [x] No inline JS -- scripts deferred to child templates
 
 ### 1.4 FastAPI app skeleton (`main.py`)
-- [ ] FastAPI app with Jinja2 templates configured
-- [ ] CSRF via `itsdangerous.URLSafeTimedSerializer` -- `generate_csrf_token()` and `verify_csrf_token()` helpers
-- [ ] Cookie-signing via `itsdangerous.URLSafeTimedSerializer`
-- [ ] `get_session_id(request) -> str | None` dependency
-- [ ] `read_users_csv() -> list[dict]` -- reads `data/users.csv` on startup
-- [ ] `DATOS_USUARIOS` module-level variable loaded from CSV
-- [ ] `SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-prod")`
-- [ ] Exception handler: catches all exceptions, renders error page with Spanish message
-- [ ] GET `/health` -> `{"status": "ok"}`
-- [ ] Unit tests in `tests/test_main.py`:
-  - read_users_csv: parses all 5 users correctly
-  - read_users_csv: empty fields become None
-  - read_users_csv: fecha_nac converts to date object
+- [x] FastAPI app with Jinja2 templates configured
+- [x] CSRF via `itsdangerous.URLSafeTimedSerializer` -- `generate_csrf_token()` and `verify_csrf_token()` helpers (with random nonce)
+- [x] Cookie-signing via `itsdangerous.URLSafeTimedSerializer` (handles None gracefully)
+- [x] `get_session_id(request) -> str | None` dependency
+- [x] `read_users_csv() -> list[dict]` -- reads `data/users.csv` on startup
+- [x] `DATOS_USUARIOS` module-level variable loaded from CSV
+- [x] `SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-prod")`
+- [x] Exception handler: catches all exceptions, renders error page with Spanish message
+- [x] GET `/health` -> `{"status": "ok"}`
+- [x] Catch-all route for 404s returning Spanish error page
+- [x] `make_template_context()` helper for consistent template context
+- [x] Step navigation helpers: `get_step_index()`, `get_next_step()`, `get_prev_step()`
+- [x] Unit tests in `tests/test_main.py` (23 tests):
+  - read_users_csv: parses all 5 users, accented names, date parsing, None for empty fields
   - read_users_csv: raises clear error when CSV missing
-  - CSRF: token round-trip (generate then verify)
-  - CSRF: tampered token rejected
-  - Cookie: session ID round-trip (sign then unsign)
-  - Cookie: tampered cookie rejected
-  - Health endpoint returns 200
+  - CSRF: token round-trip, tampered token rejected, uniqueness
+  - Cookie: sign/unsign round-trip, tampered cookie rejected, None handled
+  - Health endpoint returns 200 with `{"status": "ok"}`
+  - Home page returns 200 with "Bienvenido"
+  - 404 catch-all returns Spanish error page
 
 **Success criteria**: App starts with `uvicorn main:app`. Health endpoint responds. Templates render.
 
