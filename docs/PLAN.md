@@ -75,20 +75,27 @@
 ## Phase 3: Form Steps -- Data Entry
 
 ### 3.1 Titular step
-- [ ] GET `/step/titular`: renders form with prefill from session
-- [ ] POST `/step/titular`: validates, saves, redirects to conyuge_gate
+- [x] GET `/step/titular`: renders form with prefill from session
+- [x] POST `/step/titular`: validates, saves, redirects to conyuge_gate
 
 ### 3.2 Conyuge gate step
-- [ ] Gate question with Si/No toggle, pre-select based on estado_civil
-- [ ] Redirects conditionally
+- [x] Gate question with Si/No toggle, pre-select based on estado_civil
+- [x] Redirects conditionally
 
 ### 3.3 - 3.9 Remaining steps
-- [ ] Conyuge data, Hijos (dynamic), DDJJ I & II, Datos Fisicos, Observaciones, Grupo
+- [x] Conyuge data, Hijos (dynamic), DDJJ I & II, Datos Fisicos, Observaciones, Grupo
 
 ### 3.10 Navigation logic
-- [ ] Progress bar, Atras/Siguiente, resumability
-- [ ] Unit tests in `tests/test_routes_steps.py`
+- [x] Progress bar, Atras/Siguiente, resumability
+- [x] Unit tests in `tests/test_routes_steps.py`
 
+## 3.11 Test Navigation
+- [ ] Validate navigation back and forth
+- [ ] Validate session data persist
+
+## 3.12 Rule based experience
+- [ ] Simplify form experience based in rules
+- [ ] Enforce form experience based in rules
 ---
 
 ## Phase 4: Review & PDF Generation
