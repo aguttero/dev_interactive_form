@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+{% set titular = session_data.titular or {} %}
+<p class="text-xs text-fed-gray bg-fed-prefill px-3 py-2 rounded-lg mb-4 border border-fed-lightgray">
+    Podes editar cualquier dato pre-cargado.
+</p>
+
+<form method="POST" hx-post="/step/titular">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="space-y-3">
+        <div>
+            <label for="apellido_nombres" class="block text-sm font-medium text-fed-dark mb-1">Apellido y Nombres</label>
+            <input type="text" id="apellido_nombres" name="apellido_nombres" value="{{ titular.apellido_nombres or '' }}" required autocomplete="name"
+                   class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray {% if titular.apellido_nombres %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} focus:border-fed-red focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="sexo" class="block text-sm font-medium text-fed-dark mb-1">Sexo</label>
+                <select id="sexo" name="sexo" required class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray {% if titular.sexo %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} focus:border-fed-red focus:outline-none">
+                    <option value="M" {% if titular.sexo == 'M' %}selected{% endif %}>Masculino</option>
+                    <option value="F" {% if titular.sexo == 'F' %}selected{% endif %}>Femenino</option>
+                </select>
+            </div>
+            <div>
+                <label for="fecha_nac" class="block text-sm font-medium text-fed-dark mb-1">Fecha de Nacimiento</label>
+                <input type="date" id="fecha_nac" name="fecha_nac" value="{{ titular.fecha_nac or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray {% if titular.fecha_nac %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="nacionalidad" class="block text-sm font-medium text-fed-dark mb-1">Nacionalidad</label>
+                <input type="text" id="nacionalidad" name="nacionalidad" value="{{ titular.nacionalidad or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.nacionalidad %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="estado_civil" class="block text-sm font-medium text-fed-dark mb-1">Estado Civil</label>
+                <select id="estado_civil" name="estado_civil" required class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray {% if titular.estado_civil %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} focus:border-fed-red focus:outline-none">
+                    <option value="Soltero/a" {% if titular.estado_civil == 'Soltero/a' %}selected{% endif %}>Soltero/a</option>
+                    <option value="Casado/a" {% if titular.estado_civil == 'Casado/a' %}selected{% endif %}>Casado/a</option>
+                    <option value="Divorciado/a" {% if titular.estado_civil == 'Divorciado/a' %}selected{% endif %}>Divorciado/a</option>
+                    <option value="Viudo/a" {% if titular.estado_civil == 'Viudo/a' %}selected{% endif %}>Viudo/a</option>
+                    <option value="Union convivencial" {% if titular.estado_civil == 'Union convivencial' %}selected{% endif %}>Union convivencial</option>
+                </select>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="tipo_doc" class="block text-sm font-medium text-fed-dark mb-1">Tipo Documento</label>
+                <input type="text" id="tipo_doc" name="tipo_doc" value="{{ titular.tipo_doc or 'DNI' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.tipo_doc %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="nro_doc" class="block text-sm font-medium text-fed-dark mb-1">Nro. Documento</label>
+                <input type="text" id="nro_doc" name="nro_doc" value="{{ titular.nro_doc or '' }}" required inputmode="numeric"
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.nro_doc %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+        <div>
+            <label for="cuil_cuit" class="block text-sm font-medium text-fed-dark mb-1">CUIL / CUIT</label>
+            <input type="text" id="cuil_cuit" name="cuil_cuit" value="{{ titular.cuil_cuit or '' }}" required inputmode="numeric"
+                   class="w-full h-[52px] px-4 rounded-lg border {% if titular.cuil_cuit %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+        </div>
+        <div>
+            <label for="domicilio" class="block text-sm font-medium text-fed-dark mb-1">Domicilio</label>
+            <input type="text" id="domicilio" name="domicilio" value="{{ titular.domicilio or '' }}" required
+                   class="w-full h-[52px] px-4 rounded-lg border {% if titular.domicilio %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+            <div>
+                <label for="localidad" class="block text-sm font-medium text-fed-dark mb-1">Localidad</label>
+                <input type="text" id="localidad" name="localidad" value="{{ titular.localidad or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.localidad %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="provincia" class="block text-sm font-medium text-fed-dark mb-1">Provincia</label>
+                <input type="text" id="provincia" name="provincia" value="{{ titular.provincia or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.provincia %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="codigo_postal" class="block text-sm font-medium text-fed-dark mb-1">C. Postal</label>
+                <input type="text" id="codigo_postal" name="codigo_postal" value="{{ titular.codigo_postal or '' }}" required inputmode="numeric"
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.codigo_postal %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="celular" class="block text-sm font-medium text-fed-dark mb-1">Celular</label>
+                <input type="tel" id="celular" name="celular" value="{{ titular.celular or '' }}" required inputmode="tel" autocomplete="tel"
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.celular %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-fed-dark mb-1">E-mail</label>
+                <input type="email" id="email" name="email" value="{{ titular.email or '' }}" required inputmode="email" autocomplete="email"
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.email %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="puesto_cargo" class="block text-sm font-medium text-fed-dark mb-1">Puesto / Cargo</label>
+                <input type="text" id="puesto_cargo" name="puesto_cargo" value="{{ titular.puesto_cargo or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.puesto_cargo %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="actividad_economica" class="block text-sm font-medium text-fed-dark mb-1">Actividad Economica</label>
+                <input type="text" id="actividad_economica" name="actividad_economica" value="{{ titular.actividad_economica or '' }}" required
+                       class="w-full h-[52px] px-4 rounded-lg border {% if titular.actividad_economica %}bg-fed-prefill{% else %}bg-fed-offwhite{% endif %} border-fed-lightgray focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-fed-dark mb-1">Es productor agropecuario?</label>
+            <div class="flex gap-3">
+                <label class="flex-1 h-[52px] flex items-center justify-center rounded-lg border cursor-pointer {% if titular.es_productor_agropecuario == 'Si' %}bg-fed-red text-white border-fed-red{% else %}bg-fed-offwhite border-fed-lightgray{% endif %}">
+                    <input type="radio" name="es_productor_agropecuario" value="Si" class="sr-only" {% if titular.es_productor_agropecuario == 'Si' %}checked{% endif %}>
+                    <span class="text-base font-medium">Si</span>
+                </label>
+                <label class="flex-1 h-[52px] flex items-center justify-center rounded-lg border cursor-pointer {% if titular.es_productor_agropecuario == 'No' %}bg-fed-red text-white border-fed-red{% else %}bg-fed-offwhite border-fed-lightgray{% endif %}">
+                    <input type="radio" name="es_productor_agropecuario" value="No" class="sr-only" {% if titular.es_productor_agropecuario == 'No' %}checked{% endif %}>
+                    <span class="text-base font-medium">No</span>
+                </label>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label for="nombre_banco" class="block text-sm font-medium text-fed-dark mb-1">Banco / Tarjeta <span class="text-fed-gray text-xs">(Opcional)</span></label>
+                <input type="text" id="nombre_banco" name="nombre_banco" value="{{ titular.nombre_banco or '' }}"
+                       class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray bg-fed-offwhite focus:border-fed-red focus:outline-none">
+            </div>
+            <div>
+                <label for="cbu" class="block text-sm font-medium text-fed-dark mb-1">CBU <span class="text-fed-gray text-xs">(Opcional)</span></label>
+                <input type="text" id="cbu" name="cbu" value="{{ titular.cbu or '' }}" inputmode="numeric"
+                       class="w-full h-[52px] px-4 rounded-lg border border-fed-lightgray bg-fed-offwhite focus:border-fed-red focus:outline-none">
+            </div>
+        </div>
+    </div>
+    <div class="mt-6">
+        <button type="submit" class="w-full h-[52px] bg-fed-red hover:bg-fed-darkred text-white rounded-xl text-base font-medium cursor-pointer">
+            Siguiente
+        </button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div>
+        <label for="observaciones" class="block text-sm font-medium text-fed-dark mb-1">Observaciones adicionales <span class="text-fed-gray text-xs">(Opcional)</span></label>
+        <textarea id="observaciones" name="observaciones" rows="5" placeholder="Escribi aca cualquier informacion adicional que consideres relevante..."
+                  class="w-full px-4 py-3 rounded-lg border border-fed-lightgray bg-fed-offwhite focus:border-fed-red focus:outline-none resize-none">{{ session_data.observaciones or '' }}</textarea>
+    </div>
+    <div class="mt-6 flex gap-3">
+        <a href="/step/datos_fisicos" class="w-1/3 h-[52px] flex items-center justify-center rounded-xl border border-fed-red text-fed-red bg-white text-base font-medium cursor-pointer no-underline">Atras</a>
+        <button type="submit" class="w-2/3 h-[52px] bg-fed-red hover:bg-fed-darkred text-white rounded-xl text-base font-medium cursor-pointer">Siguiente</button>
+    </div>
+</form>
+{% endblock %}

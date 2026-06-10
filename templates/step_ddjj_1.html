@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+{% set titular = session_data.titular or {} %}
+{% set conyuge = session_data.conyuge or {} %}
+{% set hijos = session_data.hijos or [] %}
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    {% set members = [{'type': 'titular', 'label': titular.apellido_nombres or 'Titular'}] %}
+    {% if session_data.incluir_conyuge and conyuge %}
+        {% set _ = members.append({'type': 'conyuge', 'label': conyuge.apellido_nombres or 'Conyuge'}) %}
+    {% endif %}
+    {% for hijo in hijos %}
+        {% set _ = members.append({'type': 'hijo_' ~ loop.index0, 'label': hijo.apellido_nombres or 'Hijo ' ~ loop.index}) %}
+    {% endfor %}
+
+    {% set category = '1. Alteraciones visuales' %}
+    <div class="mb-6">
+        <h2 class="text-base font-semibold text-fed-dark mb-3 border-l-4 border-fed-red pl-3">{{ category }}</h2>
+        {% set subitems = ['Miopia', 'Hipermetropia', 'Astigmatismo', 'Estrabismo', 'Otras alteraciones visuales'] %}
+        {% for subitem in subitems %}
+        <div class="mb-3 border-b border-fed-lightgray pb-3">
+            <p class="text-sm font-medium text-fed-dark mb-2">{{ subitem }}</p>
+            {% for m in members %}
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs text-fed-gray w-20 truncate">{{ m.label }}</span>
+                <label class="h-10 flex items-center justify-center rounded-lg border cursor-pointer {% if session_data.get('ddjj_1', []) and false %}bg-fed-red text-white border-fed-red{% else %}flex-1 bg-fed-offwhite border-fed-lightgray{% endif %} ddjj-toggle" data-field="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}" data-val="true">
+                    <input type="radio" name="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}" value="true" class="sr-only">
+                    <span class="text-sm font-medium">Si</span>
+                </label>
+                <label class="h-10 flex items-center justify-center rounded-lg border cursor-pointer flex-1 bg-fed-offwhite border-fed-lightgray ddjj-toggle-selected" data-field="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}" data-val="false">
+                    <input type="radio" name="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}" value="false" class="sr-only" checked>
+                    <span class="text-sm font-medium">No</span>
+                </label>
+            </div>
+            <textarea name="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}_detalle" placeholder="Detalle" rows="2" class="w-full px-3 py-2 rounded-lg border border-fed-lightgray bg-fed-offwhite text-sm hidden ddjj-detalle mt-1"
+                      data-field="ddjj_{{ m.type }}_{{ subitem | lower | replace(' ', '_') | replace('.', '') }}_detalle"></textarea>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% set category = '2. Enfermedades' %}
+    <div class="mb-6">
+        <h2 class="text-base font-semibold text-fed-dark mb-3 border-l-4 border-fed-red pl-3">{{ category }}</h2>
+        {% set subitems = ['Diabetes', 'Hipertension', 'Asma', 'Cardiopatia', 'Hepatitis', 'Tuberculosis', 'Cancer', 'Otras enfermedades'] %}
+        {% for subitem in subitems %}
+        <div class="mb-3 border-b border-fed-lightgray pb-3">
+            <p class="text-sm font-medium text-fed-dark mb-2">{{ subitem }}</p>
+            {% for m in members %}
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs text-fed-gray w-20 truncate">{{ m.label }}</span>
+                <label class="flex-1 h-10 flex items-center justify-center rounded-lg border cursor-pointer bg-fed-offwhite border-fed-lightgray">
+                    <input type="radio" name="ddjj_{{ m.type }}_{{ subitem | lower }}" value="true" class="sr-only">
+                    <span class="text-sm font-medium">Si</span>
+                </label>
+                <label class="flex-1 h-10 flex items-center justify-center rounded-lg border cursor-pointer bg-fed-offwhite border-fed-lightgray">
+                    <input type="radio" name="ddjj_{{ m.type }}_{{ subitem | lower }}" value="false" class="sr-only" checked>
+                    <span class="text-sm font-medium">No</span>
+                </label>
+            </div>
+            <textarea name="ddjj_{{ m.type }}_{{ subitem | lower }}_detalle" placeholder="Detalle" rows="2" class="w-full px-3 py-2 rounded-lg border border-fed-lightgray bg-fed-offwhite text-sm hidden mt-1"></textarea>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    {% set singles = ['3. Cirugias / Biopsia', '4. Internaciones programadas', '5. Internaciones pasadas'] %}
+    {% for single in singles %}
+    {% set single_key = single | lower | replace(' ', '_') | replace('/', '_') | replace('.', '') %}
+    <div class="mb-6">
+        <h2 class="text-base font-semibold text-fed-dark mb-3 border-l-4 border-fed-red pl-3">{{ single }}</h2>
+        {% for m in members %}
+        <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs text-fed-gray w-20 truncate">{{ m.label }}</span>
+            <label class="flex-1 h-10 flex items-center justify-center rounded-lg border cursor-pointer bg-fed-offwhite border-fed-lightgray">
+                <input type="radio" name="ddjj_{{ m.type }}_{{ single_key }}" value="true" class="sr-only">
+                <span class="text-sm font-medium">Si</span>
+            </label>
+            <label class="flex-1 h-10 flex items-center justify-center rounded-lg border cursor-pointer bg-fed-offwhite border-fed-lightgray">
+                <input type="radio" name="ddjj_{{ m.type }}_{{ single_key }}" value="false" class="sr-only" checked>
+                <span class="text-sm font-medium">No</span>
+            </label>
+        </div>
+        <textarea name="ddjj_{{ m.type }}_{{ single_key }}_detalle" placeholder="Detalle" rows="2" class="w-full px-3 py-2 rounded-lg border border-fed-lightgray bg-fed-offwhite text-sm hidden mt-1"></textarea>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="mt-6 flex gap-3">
+        <a href="/step/hijos" class="w-1/3 h-[52px] flex items-center justify-center rounded-xl border border-fed-red text-fed-red bg-white text-base font-medium cursor-pointer no-underline">Atras</a>
+        <button type="submit" class="w-2/3 h-[52px] bg-fed-red hover:bg-fed-darkred text-white rounded-xl text-base font-medium cursor-pointer">Siguiente</button>
+    </div>
+</form>
+
+<script>
+document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        var container = this.closest('div');
+        var allRadios = container.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(function(r, idx) {
+            var label = r.parentElement;
+            if (r === radio && r.value === 'true') {
+                label.className = label.className.replace('bg-fed-offwhite border-fed-lightgray', 'bg-fed-red text-white border-fed-red');
+            } else {
+                label.className = label.className.replace('bg-fed-red text-white border-fed-red', 'bg-fed-offwhite border-fed-lightgray');
+            }
+        });
+        var textarea = container.parentElement.querySelector('textarea');
+        if (textarea) {
+            textarea.classList.toggle('hidden', radio.value !== 'true');
+        }
+    });
+});
+</script>
+{% endblock %}

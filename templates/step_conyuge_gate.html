@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="text-fed-dark text-base mb-6">Vas a incluir a tu conyuge o concubino/a en la cobertura?</p>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" id="incluir_conyuge_val" name="incluir_conyuge" value="{{ 'true' if not pre_select_no else 'false' }}">
+
+    <div class="flex gap-3 mb-6">
+        <button type="button" id="btn_si" onclick="setSelection(true)"
+                class="flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer
+                       {% if not pre_select_no %}bg-fed-red text-white border-fed-red{% else %}bg-fed-offwhite border-fed-lightgray text-fed-dark{% endif %}">
+            Si, incluirlo/a
+        </button>
+        <button type="button" id="btn_no" onclick="setSelection(false)"
+                class="flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer
+                       {% if pre_select_no %}bg-fed-red text-white border-fed-red{% else %}bg-fed-offwhite border-fed-lightgray text-fed-dark{% endif %}">
+            No, continuar sin conyuge
+        </button>
+    </div>
+
+    <button type="submit" class="w-full h-[52px] bg-fed-red hover:bg-fed-darkred text-white rounded-xl text-base font-medium cursor-pointer">
+        Siguiente
+    </button>
+</form>
+
+<script>
+function setSelection(val) {
+    document.getElementById('incluir_conyuge_val').value = val ? 'true' : 'false';
+    var si = document.getElementById('btn_si');
+    var no = document.getElementById('btn_no');
+    if (val) {
+        si.className = 'flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer bg-fed-red text-white border-fed-red';
+        no.className = 'flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer bg-fed-offwhite border-fed-lightgray text-fed-dark';
+    } else {
+        si.className = 'flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer bg-fed-offwhite border-fed-lightgray text-fed-dark';
+        no.className = 'flex-1 h-[52px] flex items-center justify-center rounded-xl border text-base font-medium cursor-pointer bg-fed-red text-white border-fed-red';
+    }
+}
+</script>
+{% endblock %}
